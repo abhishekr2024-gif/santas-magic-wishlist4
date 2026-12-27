@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b22">
+<meta name="description" content="Create, decorate and share your magical Christmas wishlist.">
+<title>Santa's Magic Wishlist 2.0</title>
+
+<style>
+:root{
+ --forest:#102b22;
+ --green:#1c4938;
+ --red:#b73542;
+ --gold:#edc66f;
+ --cream:#fff9ec;
+ --paper:#fffdf8;
+ --ink:#25382f;
+ --muted:#78847b;
+ --line:#eadfce;
+ --shadow:0 12px 35px #102b2212;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#f5f1e7;color:var(--ink);
+ font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+ overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{
+ background:var(--forest);color:white;padding:15px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:3px solid var(--gold);
+}
+.brand{font-weight:900;letter-spacing:2px;font-size:14px}
+.brand span{color:var(--gold)}
+.topnote{font-size:12px;color:#e9dfc9}
+.hero{
+ position:relative;overflow:hidden;text-align:center;color:white;
+ padding:65px 6% 85px;
+ background:
+ radial-gradient(circle at 80% 20%,#397957 0,transparent 35%),
+ linear-gradient(125deg,#0b211b,#174b38 65%,#762c39);
+}
+.hero:before{
+ content:"✦  ✧  ✦  ✧  ✦";
+ position:absolute;top:20px;left:5%;
+ color:#edc66f77;font-size:23px;letter-spacing:12px;
+}
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:clamp(42px,8vw,78px);
+ line-height:1.04;margin:15px 0;
+}
+.hero p{max-width:600px;margin:auto;color:#e7eee8;line-height:1.8}
+.eyebrow{
+ color:var(--gold);font-weight:800;letter-spacing:4px;
+ font-size:11px;text-transform:uppercase;
+}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{
+ border:0;border-radius:30px;padding:12px 19px;
+ font-weight:800;font-size:13px;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:#392a12}
+.green{background:var(--green);color:white}
+.red{background:var(--red);color:white}
+.light{background:#f0eadf;color:var(--ink)}
+.outline{background:transparent;border:1px solid #ffffff80;color:white}
+main{width:min(1100px,93%);margin:-32px auto 50px;position:relative}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.stat,.panel{
+ background:white;border:1px solid var(--line);
+ border-radius:18px;box-shadow:var(--shadow);
+}
+.stat{padding:18px}
+.stat .icon{font-size:24px}
+.stat strong{display:block;font-size:25px;margin-top:5px;color:var(--forest)}
+.stat small{color:var(--muted);font-size:11px;font-weight:700}
+.columns{
+ display:grid;grid-template-columns:1.3fr .8fr;
+ gap:17px;margin-top:20px;
+}
+.panel{padding:22px}
+h2{font-family:Georgia,serif;color:var(--forest);margin:0 0 6px;font-size:25px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.6}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.full{grid-column:1/-1}
+label{font-size:11px;font-weight:850;color:#53665a}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #ded8ca;
+ border-radius:10px;background:#fffdf8;color:var(--ink);
+ outline:none;font-size:14px;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#b28c45;box-shadow:0 0 0 3px #edc66f35;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.budgetline{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin:15px 0 8px}
+.track{height:11px;border-radius:20px;background:#eee8dc;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#347b56,#edc66f);transition:width .3s}
+.budgetmessage{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+.nice{
+ margin-top:20px;padding:15px;border-radius:15px;background:#f8f2e5;
+}
+.nice strong{font-size:13px}
+.nice p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:0}
+.listpanel{margin-top:20px}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.count{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.toolbar input{flex:1;min-width:150px}
+.toolbar select{width:auto;min-width:125px}
+.gifts{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.gift{
+ background:linear-gradient(145deg,#fff,#fffaf0);
+ border:1px solid var(--line);border-radius:15px;
+ padding:16px;transition:.2s;
+}
+.gift:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.gifthead{display:flex;justify-content:space-between;align-items:center}
+.gifticon{font-size:31px}
+.priority{
+ font-size:10px;font-weight:850;padding:5px 9px;
+ border-radius:20px;background:#e9f1e8;color:#286044;
+}
+.priority.high{background:#f9e5e3;color:#a52f36}
+.gift h3{font-size:16px;margin:12px 0 5px;overflow-wrap:anywhere}
+.description{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.price{font-size:21px;font-weight:900;color:var(--green);margin:12px 0}
+.giftbuttons{display:flex;gap:6px;flex-wrap:wrap}
+.mini{
+ background:white;border:1px solid var(--line);border-radius:8px;
+ padding:8px 10px;font-size:11px;font-weight:800;color:var(--ink);
+}
+.mini:hover{background:#f4ecdb}
+.empty{
+ grid-column:1/-1;text-align:center;padding:35px 15px;
+ border:1px dashed #d8cdb8;border-radius:15px;color:var(--muted);
+ line-height:1.8;
+}
+.empty span{display:block;font-size:42px}
+.santa{
+ margin-top:20px;padding:23px;border-radius:18px;
+ background:linear-gradient(120deg,#fff8e9,#f4e5d5);
+ border:1px solid #e8d4b2;
+ display:flex;justify-content:space-between;align-items:center;gap:15px;
+}
+.santa h2{color:#9e3038}
+.santa p{font-size:13px;color:#71675b;line-height:1.7}
+.santaemoji{font-size:65px}
+.footer{text-align:center;padding:28px 10px;color:var(--muted);font-size:12px}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translate(-50%,30px);
+ background:var(--forest);color:white;padding:13px 18px;
+ border-radius:12px;opacity:0;pointer-events:none;
+ transition:.25s;z-index:30;width:max-content;max-width:90%;
+ font-size:13px;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modalback{
+ position:fixed;inset:0;background:#071b15bb;
+ display:none;place-items:center;padding:18px;z-index:40;
+}
+.modalback.show{display:grid}
+.modal{
+ width:min(440px,100%);background:var(--cream);
+ border-radius:22px;padding:27px;text-align:center;
+ box-shadow:0 20px 80px #0004;
+}
+.modal .emoji{font-size:55px}
+.modal h2{font-size:27px}
+.modal p{font-size:14px;line-height:1.7;color:var(--muted)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.flake{position:absolute;top:-20px;color:white;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+@media(max-width:760px){
+ .columns{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:50px 5% 65px}
+}
+@media(max-width:520px){
+ .topnote{display:none}
+ .stat{padding:13px}
+ .stat strong{font-size:21px}
+ .panel{padding:16px}
+ .formgrid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .gifts{grid-template-columns:1fr}
+ .santaemoji{display:none}
+ .toolbar select{flex:1}
+ .hero h1{font-size:45px}
+ .listhead{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+@media print{
+ .topbar,.hero-actions,.formpanel,.toolbar,.giftbuttons,
+ .santa,.footer,.snow,.toast{display:none!important}
+ body{background:white}
+ main{margin:0;width:100%}
+ .columns{display:block}
+ .panel,.stat,.gift{box-shadow:none;break-inside:avoid}
+ .gifts{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header class="topbar">
+ <div class="brand">🎄 NORTH POLE <span>MAGIC</span></div>
+ <div class="topnote">✨ Believe in Christmas magic ✨</div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">Christmas Wish Collection · 2026</div>
+ <h1>Santa's Magic<br>Wishlist</h1>
+ <p>Every wish tells a story. Create your dream gift collection, manage your Christmas budget and share your wishes with the people you love.</p>
+ <div class="hero-actions">
+  <button class="btn gold" id="addJump">＋ Create a wish</button>
+  <button class="btn outline" id="santaWelcome">🎅 Meet Santa</button>
+ </div>
+</section>
+
+<main>
+<section class="stats">
+ <div class="stat"><span class="icon">🎁</span><strong id="totalGifts">0</strong><small>GIFTS ON MY LIST</small></div>
+ <div class="stat"><span class="icon">💰</span><strong id="totalCost">₹0</strong><small>TOTAL WISHLIST VALUE</small></div>
+ <div class="stat"><span class="icon">⭐</span><strong id="favorites">0</strong><small>MOST WANTED GIFTS</small></div>
+ <div class="stat"><span class="icon">🎄</span><strong id="progress">0%</strong><small>FAVOURITE PROGRESS</small></div>
+</section>
+
+<section class="columns">
+ <section class="panel formpanel" id="builder">
+  <h2>🎁 Create a new wish</h2>
+  <p class="sub">Tell Santa what would make your Christmas special.</p>
+  <form id="giftForm">
+   <div class="formgrid">
+    <div class="field full">
+     <label for="giftName">GIFT NAME *</label>
+     <input id="giftName" maxlength="60" required placeholder="e.g. Wireless headphones">
+    </div>
+    <div class="field">
+     <label for="giftPrice">ESTIMATED PRICE (₹) *</label>
+     <input id="giftPrice" type="number" min="0" max="100000000" step="1" required placeholder="2500">
+    </div>
+    <div class="field">
+     <label for="giftCategory">CATEGORY</label>
+     <select id="giftCategory">
+      <option>Electronics</option><option>Books</option>
+      <option>Fashion</option><option>Toys & Games</option>
+      <option>Sports</option><option>Beauty</option><option>Other</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="giftPriority">PRIORITY</label>
+     <select id="giftPriority">
+      <option value="High">High – Must have</option>
+      <option value="Medium" selected>Medium – Would love</option>
+      <option value="Low">Low – Just dreaming</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="giftEmoji">GIFT ICON</label>
+     <select id="giftEmoji">
+      <option>🎁</option><option>🎧</option><option>📱</option>
+      <option>📚</option><option>👟</option><option>🎮</option>
+      <option>🚲</option><option>🧸</option><option>⌚</option>
+      <option>🎨</option><option>⚽</option><option>✨</option>
+     </select>
+    </div>
+    <div class="field full">
+     <label for="giftNote">WHY I WANT IT (OPTIONAL)</label>
+     <input id="giftNote" maxlength="120" placeholder="Tell Santa why this matters...">
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn green" type="submit" id="saveButton">＋ Add to wishlist</button>
+    <button class="btn light" type="reset" id="clearForm">Clear</button>
+   </div>
+  </form>
+ </section>
+
+ <aside class="panel">
+  <h2>💰 Christmas budget</h2>
+  <p class="sub">Keep your festive dreams on track.</p>
+  <div class="field">
+   <label for="budget">YOUR BUDGET (₹)</label>
+   <input id="budget" type="number" min="0" max="100000000" placeholder="Set your budget">
+  </div>
+  <div class="budgetline">
+   <span>Wishlist spending</span><span id="budgetText">₹0 / Not set</span>
+  </div>
+  <div class="track"><span id="budgetBar"></span></div>
+  <p class="budgetmessage" id="budgetMessage">Set a budget to track your Christmas wishes.</p>
+  <div class="nice">
+   <strong>🎅 The Christmas Spirit Meter</strong>
+   <div class="track" style="margin-top:10px"><span id="spiritBar" style="width:82%"></span></div>
+   <p id="spiritText">A little kindness makes Christmas magical. Share, care and spread joy!</p>
+  </div>
+ </aside>
+</section>
+
+<section class="panel listpanel">
+ <div class="listhead">
+  <div>
+   <h2>My Christmas wishes</h2>
+   <p class="sub" style="margin:5px 0 0">All your magical dreams in one place.</p>
+  </div>
+  <span class="count" id="listCount">0 gifts</span>
+ </div>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="🔎 Search gifts..." aria-label="Search gifts">
+  <select id="categoryFilter" aria-label="Filter by category">
+   <option value="All">All categories</option>
+   <option>Electronics</option><option>Books</option><option>Fashion</option>
+   <option>Toys & Games</option><option>Sports</option><option>Beauty</option><option>Other</option>
+  </select>
+  <select id="sort" aria-label="Sort gifts">
+   <option value="newest">Newest first</option>
+   <option value="low">Price: low to high</option>
+   <option value="high">Price: high to low</option>
+   <option value="priority">Priority</option>
+   <option value="name">Name A-Z</option>
+  </select>
+  <button class="btn light" id="printButton">🖨 Print / PDF</button>
+ </div>
+ <div class="gifts" id="giftList" aria-live="polite">
+  <div class="empty"><span>🎁</span>Your wishlist is waiting for its first magical wish!</div>
+ </div>
+</section>
+
+<section class="santa">
+ <div>
+  <h2>Ready to share your wishes?</h2>
+  <p>Send your Christmas wishlist to friends and family through your phone's sharing options. You can also download a copy for safekeeping.</p>
+  <div class="actions">
+   <button class="btn red" id="shareButton">🎅 Share my wishlist</button>
+   <button class="btn light" id="downloadButton">⬇ Download wishlist</button>
+   <button class="btn light" id="backupButton">💾 Backup</button>
+   <button class="btn light" id="restoreButton">↥ Restore</button>
+   <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+  </div>
+ </div>
+ <div class="santaemoji" aria-hidden="true">🎅🏻</div>
+</section>
+
+<footer class="footer">
+ Made with ❤️ and Christmas magic · Santa's Magic Wishlist 2.0 · <span id="year"></span>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modalback" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <div class="emoji" id="modalEmoji">🎅</div>
+  <h2 id="modalTitle">Ho ho ho!</h2>
+  <p id="modalText"></p>
+  <button class="btn green" id="modalClose">Wonderful!</button>
+ </div>
+</div>
+
+<script>
+'use strict';
+
+const STORAGE_KEY='santas_magic_wishlist_2';
+let gifts=[];
+let editingId=null;
+let toastTimer=null;
+
+const $=id=>document.getElementById(id);
+
+function makeId(){
+ return 'gift-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+}
+
+function money(value){
+ return '₹'+Number(value||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+}
+
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,char=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[char]);
+}
+
+function toast(message){
+ const el=$('toast');
+ el.textContent=message;
+ el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+function loadData(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  const parsed=raw?JSON.parse(raw):[];
+  gifts=Array.isArray(parsed)?parsed:[];
+  gifts=gifts.filter(g=>
+   g && typeof g.name==='string' &&
+   Number.isFinite(Number(g.price)) && Number(g.price)>=0
+  ).map(g=>({
+   id:String(g.id||makeId()),
+   name:g.name.slice(0,60),
+   price:Number(g.price),
+   category:String(g.category||'Other'),
+   priority:['High','Medium','Low'].includes(g.priority)?g.priority:'Medium',
+   emoji:String(g.emoji||'🎁'),
+   note:String(g.note||'').slice(0,120),
+   favorite:Boolean(g.favorite),
+   created:Number(g.created)||Date.now()
+  }));
+ }catch(error){
+  gifts=[];
+  toast('Saved data could not be read. Start a new wishlist.');
+ }
+ $('budget').value=localStorage.getItem(STORAGE_KEY+'_budget')||'';
+}
+
+function persist(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(gifts));
+  localStorage.setItem(STORAGE_KEY+'_budget',$('budget').value);
+  return true;
+ }catch(error){
+  toast('Storage is unavailable or full. Please download a backup.');
+  return false;
+ }
+}
+
+function render(){
+ const total=gifts.reduce((sum,g)=>sum+g.price,0);
+ const fav=gifts.filter(g=>g.favorite).length;
+ const budget=Math.max(0,Number($('budget').value)||0);
+
+ $('totalGifts').textContent=gifts.length;
+ $('totalCost').textContent=money(total);
+ $('favorites').textContent=fav;
+ $('progress').textContent=gifts.length?Math.round(fav/gifts.length*100)+'%':'0%';
+
+ $('budgetText').textContent=money(total)+' / '+(budget?money(budget):'Not set');
+ const percentage=budget?Math.min(100,total/budget*100):0;
+ $('budgetBar').style.width=percentage+'%';
+ $('budgetBar').style.background=budget&&total>budget?'#c64b4b':'';
+ $('budgetMessage').textContent=!budget
+  ?'Set a budget to track your Christmas wishes.'
+  :total>budget
+   ?'You are over budget by '+money(total-budget)+'. Consider adjusting your wishes.'
+   :'You have '+money(budget-total)+' remaining in your Christmas budget.';
+
+ const score=Math.max(50,Math.min(100,82+fav*3));
+ $('spiritBar').style.width=score+'%';
+ $('spiritText').textContent='Your festive spirit meter is '+score+'/100. Remember: kindness is the best Christmas gift!';
+
+ const query=$('search').value.trim().toLowerCase();
+ const category=$('categoryFilter').value;
+ const sorting=$('sort').value;
+
+ let shown=gifts.filter(g=>
+  (g.name+' '+g.note+' '+g.category).toLowerCase().includes(query) &&
+  (category==='All'||g.category===category)
+ );
+
+ if(sorting==='low')shown.sort((a,b)=>a.price-b.price);
+ if(sorting==='high')shown.sort((a,b)=>b.price-a.price);
+ if(sorting==='name')shown.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sorting==='newest')shown.sort((a,b)=>b.created-a.created);
+ if(sorting==='priority'){
+  const ranks={High:0,Medium:1,Low:2};
+  shown.sort((a,b)=>ranks[a.priority]-ranks[b.priority]);
+ }
+
+ $('listCount').textContent=shown.length+' of '+gifts.length+' gifts';
+
+ if(!shown.length){
+  $('giftList').innerHTML='<div class="empty"><span>🎁</span>'+
+   (gifts.length?'No matching gifts. Try a different search or filter.':
+   'Your wishlist is waiting for its first magical wish!')+'</div>';
+  return;
+ }
+
+ $('giftList').innerHTML=shown.map(g=>`
+  <article class="gift">
+   <div class="gifthead">
+    <span class="gifticon">${escapeHTML(g.emoji)}</span>
+    <span class="priority ${g.priority==='High'?'high':''}">${escapeHTML(g.priority)} priority</span>
+   </div>
+   <h3>${escapeHTML(g.name)}</h3>
+   <div class="description">${escapeHTML(g.category)}${g.note?' · '+escapeHTML(g.note):''}</div>
+   <div class="price">${money(g.price)}</div>
+   <div class="giftbuttons">
+    <button class="mini" data-action="favorite" data-id="${escapeHTML(g.id)}">${g.favorite?'♥ Favourite':'♡ Favourite'}</button>
+    <button class="mini" data-action="edit" data-id="${escapeHTML(g.id)}">✎ Edit</button>
+    <button class="mini" data-action="delete" data-id="${escapeHTML(g.id)}">🗑 Delete</button>
+   </div>
+  </article>
+ `).join('');
+}
+
+function resetForm(){
+ editingId=null;
+ $('giftForm').reset();
+ $('saveButton').textContent='＋ Add to wishlist';
+}
+
+$('giftForm').addEventListener('submit',event=>{
+ event.preventDefault();
+
+ const name=$('giftName').value.trim();
+ const price=Number($('giftPrice').value);
+
+ if(!name||!Number.isFinite(price)||price<0||price>100000000){
+  toast('Please enter a valid gift name and price.');
+  return;
+ }
+
+ const data={
+  name,
+  price,
+  category:$('giftCategory').value,
+  priority:$('giftPriority').value,
+  emoji:$('giftEmoji').value,
+  note:$('giftNote').value.trim()
+ };
+
+ if(editingId){
+  const existing=gifts.find(g=>g.id===editingId);
+  if(!existing)return;
+  Object.assign(existing,data);
+  toast('Your wish has been updated! ✨');
+ }else{
+  gifts.push({...data,id:makeId(),favorite:false,created:Date.now()});
+  toast('A new Christmas wish has been added! 🎁');
+ }
+
+ resetForm();
+ persist();
+ render();
+});
+
+$('clearForm').addEventListener('click',()=>{
+ resetForm();
+});
+
+$('giftList').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]
+');
+ if(!button)return;
+
+ const id=button.dataset.id;
+ const action=button.dataset.action;
+ const gift=gifts.find(g=>g.id===id);
+ if(!gift)return;
+
+ if(action==='favorite'){
+  gift.favorite=!gift.favorite;
+  persist();
+  render();
+  toast(gift.favorite?'Added to favourites! ⭐':'Removed from favourites.');
+ }
+
+ if(action==='edit'){
+  editingId=id;
+  $('giftName').value=gift.name;
+  $('giftPrice').value=gift.price;
+  $('giftCategory').value=gift.category;
+  $('giftPriority').value=gift.priority;
+  $('giftEmoji').value=gift.emoji;
+  $('giftNote').value=gift.note;
+  $('saveButton').textContent='✓ Save changes';
+  $('builder').scrollIntoView({behavior:'smooth'});
+  $('giftName').focus();
+ }
+
+ if(action==='delete'){
+  if(!confirm('Remove '+gift.name+' from your wishlist?'))return;
+  gifts=gifts.filter(g=>g.id!==id);
+  if(editingId===id)resetForm();
+  persist();
+  render();
+  toast('Gift removed.');
+ }
+});
+
+function showModal(title,message,emoji='🎅'){
+ $('modalTitle').textContent=title;
+ $('modalText').textContent=message;
+ $('modalEmoji').textContent=emoji;
+ $('modal').classList.add('show');
+ $('modalClose').focus();
+}
+
+function closeModal(){
+ $('modal').classList.remove('show');
+}
+
+$('modalClose').addEventListener('click',closeModal);
+
+$('modal').addEventListener('click',event=>{
+ if(event.target===$('modal'))closeModal();
+});
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')closeModal();
+});
+
+$('addJump').addEventListener('click',()=>{
+ $('builder').scrollIntoView({behavior:'smooth'});
+ setTimeout(()=>$('giftName').focus(),350);
+});
+
+$('santaWelcome').addEventListener('click',()=>{
+ showModal('Welcome to the North Pole!',
+ 'Ho ho ho! Welcome to my magical workshop. Make your wishes, spread kindness and enjoy the Christmas spirit!',
+ '🎅🏻');
+});
+
+function wishlistText(){
+ const total=gifts.reduce((sum,g)=>sum+g.price,0);
+
+ return [
+  '🎄 SANTA’S MAGIC WISHLIST 🎄',
+  '================================',
+  '',
+  'Dear Santa,',
+  'Here are my Christmas wishes!',
+  '',
+  ...gifts.map((g,i)=>[
+   (i+1)+'. '+g.emoji+' '+g.name,
+   '   Price: '+money(g.price),
+   '   Category: '+g.category,
+   '   Priority: '+g.priority,
+   '   Note: '+(g.note||'None'),
+   ''
+  ].join('\n')),
+  '================================',
+  'Total gifts: '+gifts.length,
+  'Estimated total: '+money(total),
+  'My budget: '+(Number($('budget').value)?money($('budget').value):'Not set'),
+  '',
+  'Made with ❤️ using Santa’s Magic Wishlist 2.0!'
+ ].join('\n');
+}
+
+function downloadBlob(blob,filename){
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=url;
+ link.download=filename;
+ link.style.display='none';
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+$('downloadButton').addEventListener('click',()=>{
+ if(!gifts.length){
+  toast('Add a gift before downloading your wishlist.');
+  return;
+ }
+
+ const blob=new Blob(['\uFEFF'+wishlistText()],{
+  type:'text/plain;charset=utf-8'
+ });
+
+ downloadBlob(blob,'My-Christmas-Wishlist.txt');
+ toast('Your wishlist download has started! 🎁');
+});
+
+$('printButton').addEventListener('click',()=>{
+ if(!gifts.length){
+  toast('Add a gift before printing your wishlist.');
+  return;
+ }
+ window.print();
+});
+
+$('shareButton').addEventListener('click',async()=>{
+ if(!gifts.length){
+  showModal('Your wishlist is empty!',
+   'Add at least one gift before sharing your Christmas wishes.','🎁');
+  return;
+ }
+
+ const text=wishlistText();
+
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:'My Christmas Wishlist 🎄',
+    text:text
+   });
+   toast('Sharing completed!');
+  }else{
+   await navigator.clipboard.writeText(text);
+   showModal('Wishlist copied!',
+    'Your wishlist has been copied. Open WhatsApp or another messaging app and paste it into your message.',
+    '📋');
+  }
+ }catch(error){
+  if(error.name==='AbortError')return;
+
+  try{
+   await navigator.clipboard.writeText(text);
+   showModal('Wishlist copied!',
+    'Automatic sharing was unavailable. Your wishlist has been copied. Paste it into WhatsApp or another app.',
+    '📋');
+  }catch(copyError){
+   showModal('Sharing unavailable',
+    'Your browser could not open the sharing menu or clipboard. Please use Download wishlist instead.',
+    '📱');
+  }
+ }
+});
+
+$('backupButton').addEventListener('click',()=>{
+ const data={
+  app:'Santas Magic Wishlist 2.0',
+  version:2,
+  gifts:gifts,
+  budget:$('budget').value
+ };
+
+ const blob=new Blob([JSON.stringify(data,null,2)],{
+  type:'application/json'
+ });
+
+ downloadBlob(blob,'Santa-Wishlist-Backup.json');
+ toast('Backup file download started.');
+});
+
+$('restoreButton').addEventListener('click',()=>{
+ $('restoreFile').click();
+});
+
+$('restoreFile').addEventListener('change',event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data.gifts))throw new Error('Invalid backup');
+
+   const restored=data.gifts.filter(g=>
+    g && typeof g.name==='string' &&
+    Number.isFinite(Number(g.price)) &&
+    Number(g.price)>=0
+   );
+
+   if(!confirm('Replace your current wishlist with '+restored.length+' restored gifts?'))return;
+
+   gifts=restored.map(g=>({
+    id:String(g.id||makeId()),
+    name:g.name.slice(0,60),
+    price:Number(g.price),
+    category:String(g.category||'Other'),
+    priority:['High','Medium','Low'].includes(g.priority)?g.priority:'Medium',
+    emoji:String(g.emoji||'🎁'),
+    note:String(g.note||'').slice(0,120),
+    favorite:Boolean(g.favorite),
+    created:Number(g.created)||Date.now()
+   }));
+
+   $('budget').value=String(data.budget||'');
+   persist();
+   render();
+   toast('Your wishlist has been restored! 🎄');
+  }catch(error){
+   toast('Invalid backup file. Please select a valid JSON backup.');
+  }finally{
+   event.target.value='';
+  }
+ };
+
+ reader.onerror=()=>{
+  toast('Could not read this backup file.');
+  event.target.value='';
+ };
+
+ reader.readAsText(file);
+});
+
+function makeSnow(){
+ const root=$('snow');
+
+ for(let i=0;i<28;i++){
+  const flake=document.createElement('span');
+  flake.className='flake';
+  flake.textContent=Math.random()>.5?'❄':'✧';
+  flake.style.left=Math.random()*100+'%';
+  flake.style.fontSize=(8+Math.random()*13)+'px';
+  flake.style.animationDuration=(10+Math.random()*15)+'s';
+  flake.style.animationDelay=(-Math.random()*20)+'s';
+  root.appendChild(flake);
+ }
+}
+
+$('year').textContent=new Date().getFullYear();
+
+loadData();
+makeSnow();
+render();
+
+</script>
+</body>
+</html>
